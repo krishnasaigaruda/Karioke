@@ -43,7 +43,8 @@ brew install ffmpeg
 python main.py
 ```
 
-Then open http://127.0.0.1:8000
+Then open the local URL printed in the terminal (the server's host and port are
+set at the bottom of `backend/main.py`).
 
 The first run downloads the Demucs model (and the Whisper model the first time
 a song falls back to it) — a few hundred MB, so it can take several minutes.
