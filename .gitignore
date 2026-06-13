@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Python virtualenv
+.venv/
+venv/
+env/
+
+# Python caches / compiled
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime output — generated per song (audio, stems, job dirs)
+backend/media/
+
+# Logs
+*.log

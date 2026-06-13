@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KARIOKE — sing anything</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body data-mode="roman">
+<div class="grain"></div>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<!-- ============================ HOME ============================ -->
+<main id="screen-home" class="screen is-active">
+  <header class="masthead">
+    <div class="wordmark">
+      <span class="dot"></span>KARIOKE
+    </div>
+    <p class="tagline">Drop a song. Get the words. Sing in any language.</p>
+  </header>
+
+  <section class="console">
+    <label id="dropzone" class="dropzone" for="file-input">
+      <div class="dz-ring"></div>
+      <div class="dz-icon">♫</div>
+      <div class="dz-title">Drop an MP3 / WAV / M4A here</div>
+      <div class="dz-sub">or click to browse — we strip the vocals for you</div>
+      <input id="file-input" type="file" accept="audio/*" hidden />
+    </label>
+
+    <p id="home-error" class="error-line"></p>
+  </section>
+
+  <section id="library" class="library" hidden>
+    <div class="library-head">
+      <h3>Your library</h3>
+      <button id="library-clear" class="lib-clear">clear all</button>
+    </div>
+    <div id="library-list" class="library-list"></div>
+  </section>
+
+  <footer class="footnote">
+    word-level recognition · phonetic romanization · vocal removal
+  </footer>
+</main>
+
+<!-- ========================== LOADING =========================== -->
+<main id="screen-loading" class="screen">
+  <div class="loader">
+    <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
+    <h2 id="load-message">Warming up…</h2>
+    <div class="bar"><div id="load-fill" class="bar-fill"></div></div>
+    <p id="load-hint" class="load-hint">Hang tight — this can take a few minutes.</p>
+  </div>
+</main>
+
+<!-- =========================== PLAYER =========================== -->
+<main id="screen-player" class="screen">
+  <div class="player-top">
+    <button id="back-btn" class="ghost-btn">← new song</button>
+    <div class="now-playing">
+      <span id="song-name">Untitled</span>
+      <span id="lang-badge" class="badge">??</span>
+    </div>
+    <div class="mode-toggle" id="mode-toggle">
+      <button data-set="roman" class="is-active">Romanized</button>
+      <button data-set="native">Original</button>
+    </div>
+  </div>
+
+  <div id="stage" class="stage">
+    <div id="lyrics" class="lyrics"></div>
+    <div class="stage-fade top"></div>
+    <div class="stage-fade bottom"></div>
+  </div>
+
+  <div class="transport">
+    <button id="play-btn" class="play-btn" aria-label="play">▶</button>
+    <span id="time-now" class="tcode">0:00</span>
+    <div id="scrub" class="scrub"><div id="scrub-fill" class="scrub-fill"></div></div>
+    <span id="time-end" class="tcode">0:00</span>
+  </div>
+  <p id="player-note" class="player-note"></p>
+</main>
+
+<audio id="audio" preload="auto"></audio>
+<script src="app.js"></script>
+</body>
+</html>
